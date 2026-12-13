@@ -21,6 +21,7 @@ if uploaded_file is not None:
     for page_number, page in enumerate(pdf_reader.pages, start=1):
 
         page_text = page.extract_text() or ""
+        cleaned_text = " ".join(page_text.split()) #Extracted text
 
         with st.expander(f"Page {page_number}"):
 
